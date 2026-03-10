@@ -1,0 +1,128 @@
+spring:
+  application:
+    name: Afuturix - Personal Finance and Expense Management System
+  # MySQL Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/afuturix_pfems?useSSL=false
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      auto-commit: true
+
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+  # Flyway Migration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+
+  # Email Configuration - Google Gmail SMTP
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${AG_PFEMS_EMAIL_USERNAME}
+    password: ${AG_PFEMS_EMAIL_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            trust: smtp.gmail.com
+            protocols: TLSv1.2 TLSv1.3
+        transport:
+          protocol: smtp
+
+  # Enable Scheduling
+  task:
+    scheduling:
+      pool:
+        size: 5
+
+# JWT Security Configuration
+jwt:
+  secret: ${JWT_SECRET:YourSuperSecretKeyForJWTTokenGenerationMinimum256BitsLongForHS256AlgorithmSecurity}
+  expiration: 31536000000
+  refresh-expiration: 63072000000
+
+# Application-Specific Configurations
+finance:
+  scheduler:
+    recovery:
+      enabled: true
+      lookback-days: 90
+      run-on-startup: true
+  password-reset:
+    otp-expiry-minutes: 10    # OTP valid for 10 minutes
+    max-attempts: 5           # Max OTP verification attempts
+    rate-limit-per-hour: 5    # Max forgot-password requests per email per hour
+  email:
+    retry:
+      max-attempts: 3
+      backoff-delay: 5000 # 5 seconds
+    delta-detection:
+      enabled: true
+  reports:
+    pdf:
+      enabled: true
+      storage-path: ${REPORTS_PATH:./reports}
+
+# ShedLock Configuration
+shedlock:
+  defaults:
+    lock-at-most-for: 10m
+    lock-at-least-for: 5s
+
+# OpenAPI/Swagger Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  show-actuator: true
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,scheduledtasks
+  endpoint:
+    health:
+      show-details: always
+
+# Logging Configuration
+logging:
+  level:
+    com.afuturix.pfems: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    net.javacrumbs.shedlock: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+
+server:
+  port: 9653

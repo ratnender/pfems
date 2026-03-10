@@ -1,0 +1,13 @@
+/* ── Global Reset ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #FAFAF7; }
+#root { min-height: 100vh; }
+a { text-decoration: none; color: inherit; }
+
+/* Scrollbar styling (green accent) */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #A5D6A7; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #66BB6A; }
+
