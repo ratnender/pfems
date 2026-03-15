@@ -12,7 +12,7 @@
     <artifactId>pfems</artifactId>
     <version>0.0.1</version>
     <name>Personal Finance and Expense and Management System</name>
-    <description>Personal Finance and Expense</description>
+    <description>Personal Finance and Expenses</description>
     <properties>
         <java.version>21</java.version>
     </properties>
